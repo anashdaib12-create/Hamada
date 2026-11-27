@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مطعم حمادة | Hamada Restaurant — من يافا إلى عمّان منذ 1915</title>
+<meta name="description" content="مطاعم حمادة: حمص، فول وفلافل بوصفات عائلية أصيلة منذ 1915. تصفّح المنيو، اعثر على أقرب فرع في عمّان، واطلب عبر طلبات.">
+<meta name="theme-color" content="#1a0b0b">
+<meta property="og:title" content="مطعم حمادة | Hamada Restaurant">
+<meta property="og:description" content="من يافا إلى عمّان، حكاية أصالة امتدت عبر الأجيال.">
+<meta property="og:image" content="images/logo/hamada-logo.jpg">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<script>
+  // يضيف كلاس js فقط لما تشتغل الجافاسكربت — بدونها كل العناصر بتظهر طبيعي
+  document.documentElement.classList.add('js');
+  try { if (!sessionStorage.getItem('hamada-intro-seen')) document.documentElement.classList.add('intro-on'); } catch (e) { document.documentElement.classList.add('intro-on'); }
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ INTRO: Cinematic logo reveal ============ -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro__stage" id="introStage">
+    <img class="intro-layer" data-layer="leaves" src="images/logo/leaves.png" alt="" style="left:67.048%;top:17.188%;width:11.954%;height:30.208%" draggable="false"><img class="intro-layer" data-layer="sun" src="images/logo/sun.png" alt="" style="left:79.21%;top:17.188%;width:12.058%;height:30.469%" draggable="false"><img class="intro-layer" data-layer="citrus" src="images/logo/citrus.png" alt="" style="left:67.048%;top:47.656%;width:12.058%;height:30.208%" draggable="false"><img class="intro-layer" data-layer="plant" src="images/logo/plant.png" alt="" style="left:79.314%;top:47.917%;width:11.746%;height:29.948%" draggable="false"><img class="intro-layer" data-layer="ar-hma" src="images/logo/ar-hma.png" alt="" style="left:29.418%;top:17.188%;width:35.135%;height:31.51%" draggable="false"><img class="intro-layer" data-layer="ar-dal" src="images/logo/ar-dal.png" alt="" style="left:19.439%;top:24.479%;width:9.667%;height:24.219%" draggable="false"><img class="intro-layer" data-layer="ar-ha" src="images/logo/ar-ha.png" alt="" style="left:9.252%;top:24.479%;width:9.771%;height:24.219%" draggable="false"><img class="intro-layer" data-layer="ar-reg" src="images/logo/ar-reg.png" alt="" style="left:8.004%;top:21.875%;width:2.079%;height:5.208%" draggable="false"><img class="intro-layer" data-layer="en-1" src="images/logo/en-1.png" alt="" style="left:9.252%;top:51.302%;width:8.212%;height:26.562%" draggable="false"><img class="intro-layer" data-layer="en-2" src="images/logo/en-2.png" alt="" style="left:17.568%;top:57.292%;width:8.212%;height:20.573%" draggable="false"><img class="intro-layer" data-layer="en-3" src="images/logo/en-3.png" alt="" style="left:25.884%;top:57.292%;width:13.617%;height:20.833%" draggable="false"><img class="intro-layer" data-layer="en-4" src="images/logo/en-4.png" alt="" style="left:39.605%;top:57.292%;width:8.212%;height:20.573%" draggable="false"><img class="intro-layer" data-layer="en-5" src="images/logo/en-5.png" alt="" style="left:47.921%;top:51.302%;width:8.212%;height:26.823%" draggable="false"><img class="intro-layer" data-layer="en-6" src="images/logo/en-6.png" alt="" style="left:56.237%;top:57.292%;width:8.316%;height:20.573%" draggable="false"><img class="intro-layer" data-layer="en-reg" src="images/logo/en-reg.png" alt="" style="left:63.721%;top:54.688%;width:1.975%;height:5.469%" draggable="false">
+    <span class="intro__pen" id="introPen"></span>
+    <span class="intro__sweep" id="introSweep"></span>
+  </div>
+  <button class="intro__skip" id="introSkip" type="button">تخطّي</button>
+</div>
+
+<div class="bg-aura" aria-hidden="true"><span></span><span></span><span></span></div>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="top">
+  <div class="container nav-wrap glass">
+    <a class="brand" href="#hero" aria-label="حمادة — الرئيسية"><img src="images/logo/hamada-logo-header.jpg" alt="شعار مطعم حمادة" width="836" height="264"></a>
+    <nav class="nav" id="nav" aria-label="القائمة الرئيسية">
+      <a href="#about">قصتنا</a>
+      <a href="#offer">ماذا نقدّم</a>
+      <a href="#menu">المنيو</a>
+      <a href="#branches">الفروع</a>
+      <a href="#gallery">من عملائنا</a>
+      <a href="#contact">تواصل معنا</a>
+    </nav>
+    <button class="btn btn--primary btn--sm nav-order" type="button" data-open-order>اطلب الآن</button>
+    <button class="burger" id="burger" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <p class="eyebrow" data-reveal="up"><span class="eyebrow__dot"></span> منذ 1915 · يافا ← عمّان</p>
+      <h1 class="hero__title" data-reveal="up">من يافا إلى عمّان،<br><span class="u-line">حكاية أصالة</span> امتدت عبر الأجيال</h1>
+      <p class="hero__lead" data-reveal="up">حمص، فول وفلافل بوصفات عائلية أصيلة توارثتها الأجيال… نفس الطعمة اللي بتعرفها، بجودة اليوم.</p>
+      <div class="hero__cta" data-reveal="up">
+        <button class="btn btn--primary" type="button" data-open-order>اطلب الآن</button>
+        <a class="btn btn--ghost" href="#menu">تصفّح المنيو</a>
+      </div>
+      <ul class="hero__stats" data-stagger>
+        <li data-reveal="up"><strong>1915</strong><span>البداية في يافا</span></li>
+        <li data-reveal="up"><strong>1988</strong><span>الانطلاق من عمّان</span></li>
+        <li data-reveal="up"><strong>23</strong><span>فرع في عمّان</span></li>
+      </ul>
+    </div>
+    <div class="hero__visual" aria-hidden="true">
+      <div class="hv hv--1 glass" data-reveal="scale"><img src="images/menu/hummus-fatteh.jpg" alt="" fetchpriority="high"></div>
+      <div class="hv hv--2 glass" data-reveal="right"><img src="images/menu/falafel.jpg" alt=""></div>
+      <div class="hv hv--3 glass" data-reveal="left"><img src="images/menu/hamada-meal.jpg" alt=""></div>
+      <div class="hero__badge glass" data-reveal="scale"><span>أكثر من</span><strong>100</strong><span>عام من الطعمة</span></div>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#about" aria-label="انزل لقصتنا"><span></span></a>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section about" id="about">
+  <div class="container about__grid">
+    <div class="about__copy">
+      <p class="eyebrow" data-reveal="up"><span class="eyebrow__dot"></span> قصتنا – مطاعم حمادة</p>
+      <h2 class="section-title" data-reveal="up">من يافا إلى عمّان، حكاية <span class="u-line">أصالة</span></h2>
+      <p data-reveal="up">بدأت قصة مطاعم حمادة عام 1915 في مدينة يافا بفلسطين، مع وصفات عائلية أصيلة توارثتها الأجيال، لتصل إلى عمّان عام 1988 وتنطلق منها رحلة التوسع والانتشار في الأردن.</p>
+      <p data-reveal="up">تتخصص مطاعم حمادة في تقديم المأكولات الشرقية والشامية الأصيلة، ومن أبرز منتجاتها الحمص والفول والفلافل، إلى جانب تشكيلة متنوعة من الأطباق والمقبلات والمشروبات.</p>
+      <p data-reveal="up">وتحرص حمادة على الجمع بين النكهة التقليدية والجودة العالية، مع الاهتمام بالنظافة وتطوير أساليب التحضير والتقديم، لتقديم تجربة طعام تجمع بين أصالة الماضي وجودة الحاضر.</p>
+    </div>
+    <ol class="timeline" data-stagger>
+      <li class="timeline__item glass" data-reveal="left"><span class="timeline__year">1915</span><h3>يافا، فلسطين</h3><p>البداية… وصفات عائلية أصيلة تتوارثها الأجيال.</p></li>
+      <li class="timeline__item glass" data-reveal="left"><span class="timeline__year">1988</span><h3>عمّان</h3><p>وصول حمادة إلى عمّان وانطلاق رحلة التوسع في الأردن.</p></li>
+      <li class="timeline__item glass" data-reveal="left"><span class="timeline__year">اليوم</span><h3>23 فرع</h3><p>من شفا بدران لسحاب… حمادة قريب منك وين ما كنت.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ OFFER ============ -->
+<section class="section offer" id="offer">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow" data-reveal="up"><span class="eyebrow__dot"></span> ماذا نقدّم</p>
+      <h2 class="section-title" data-reveal="up">طعمة <span class="u-line">شامية</span> أصيلة بكل لقمة</h2>
+    </div>
+    <div class="offer-grid" data-stagger>
+      <article class="offer-card glass" data-reveal="up">
+        <span class="offer-card__icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 24h36a18 12 0 0 1-36 0Z"/><path d="M14 18c2-4 6-6 10-6s8 2 10 6"/><circle cx="20" cy="22" r="1.6"/><circle cx="27" cy="21" r="1.6"/><circle cx="31" cy="23" r="1.6"/></svg></span>
+        <h3>الأطباق الشامية</h3><p>حمص، فول، مسبّحة، متبّل وفتة… أطباق الفطور اللي بتجمع العيلة.</p>
+      </article>
+      <article class="offer-card glass" data-reveal="up">
+        <span class="offer-card__icon"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="16" cy="28" r="8"/><circle cx="31" cy="30" r="7"/><circle cx="25" cy="16" r="7"/><path d="M14 27l2 1M30 29l2 1M24 15l2 1"/></svg></span>
+        <h3>الفلافل والساندويشات</h3><p>فلافل ذهبية مقرمشة، فلافل محشية بالسمسم، وساندويشات بالطعمة الأصلية.</p>
+      </article>
+      <article class="offer-card glass" data-reveal="up">
+        <span class="offer-card__icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="14" width="36" height="24" rx="3"/><path d="M6 20h36"/><circle cx="16" cy="29" r="4"/><circle cx="30" cy="29" r="4"/><path d="M12 14l4-6h16l4 6"/></svg></span>
+        <h3>السفرات العائلية</h3><p>بوكس العائلة، سفرة حمادة، ووجبات الساندويشات الصغيرة للعزايم والطلعات.</p>
+      </article>
+      <article class="offer-card glass" data-reveal="up">
+        <span class="offer-card__icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 18h28l-3 22H13Z"/><path d="M18 18v-4a6 6 0 0 1 12 0v4"/><path d="M19 28l3 3 7-7"/></svg></span>
+        <h3>وجبة الأطفال</h3><p>راب، بطاطا وعصير… ومعها لعبة من الألعاب المتوفرة في الفروع.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MENU ============ -->
+<section class="section menu" id="menu">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow" data-reveal="up"><span class="eyebrow__dot"></span> المنيو</p>
+      <h2 class="section-title" data-reveal="up">اختار <span class="u-line">طبقك</span></h2>
+      <p class="section-sub" data-reveal="up">الأسعار بالدينار الأردني (د.أ).</p>
+    </div>
+    <div data-reveal="up"><div class="menu-tabs" role="tablist" aria-label="أصناف المنيو"><button class="menu-tab" role="tab" id="tab-mains" aria-controls="panel-mains" aria-selected="true" data-cat="mains">الأطباق الشامية<span class="menu-tab__count">8</span></button><button class="menu-tab" role="tab" id="tab-falafel" aria-controls="panel-falafel" aria-selected="false" data-cat="falafel">الفلافل والساندويشات<span class="menu-tab__count">4</span></button><button class="menu-tab" role="tab" id="tab-meals" aria-controls="panel-meals" aria-selected="false" data-cat="meals">الوجبات والسفرات<span class="menu-tab__count">7</span></button><button class="menu-tab" role="tab" id="tab-extras" aria-controls="panel-extras" aria-selected="false" data-cat="extras">الإضافات<span class="menu-tab__count">2</span></button><button class="menu-tab" role="tab" id="tab-drinks" aria-controls="panel-drinks" aria-selected="false" data-cat="drinks">المشروبات<span class="menu-tab__count">4</span></button></div><div class="menu-panels"><section class="menu-panel is-active" role="tabpanel" id="panel-mains" aria-labelledby="tab-mains">
+  <header class="menu-panel__head"><h3 class="menu-panel__title">الأطباق الشامية</h3><p>حمص، فول، متبّل وفتة… أطباق الفطور الأصيلة</p></header>
+  <div class="dish-grid" data-stagger><article class="dish glass" data-reveal="scale">
+  <div class="dish__media"><img src="images/menu/hummus.jpg" alt="حمص من مطعم حمادة" loading="lazy" decoding="async" width="360" height="360"></div>
+  <div class="dish__body">
+    <h4 class="dish__name">حمص</h4>
+    <p class="dish__desc">حمص كريمي ناعم بالطحينة وعصير الليمون الطازج، مع حبات الحمص وزيت الزيتون.</p>
+    <div class="dish__foot"><span class="dish__price"><bdi>1.390</bdi> <small>د.أ</small></span>
+    <a class="dish__order" href="https://www.talabat.com/jordan/restaurant/31336/hamada-gardens-street" target="_blank" rel="noopener" aria-label="اطلب حمص من طلبات">اطلب</a></div>
+  </div>
+</article><article class="dish glass" data-reveal="scale">
+  <div class="dish__media"><img src="images/menu/foul.jpg" alt="فول من مطعم حمادة" loading="lazy" decoding="async" width="360" height="360"></div>
+  <div class="dish__body">
+    <h4 class="dish__name">فول</h4>
+    <p class="dish__desc">فول مدمّس مطبوخ على مهل مع الثوم والليمون والبهارات.</p>
+    <div class="dish__foot"><span class="dish__price"><bdi>1.390</bdi> <small>د.أ</small></span>
+    <a class="dish__order" href="https://www.talabat.com/jordan/restaurant/31336/hamada-gardens-street" target="_blank" rel="noopener" aria-label="اطلب فول من طلبات">اطلب</a></div>
+  </div>
+</article><article class="dish glass" data-reveal="scale">
+  <div class="dish__media"><img src="images/menu/musabaha.jpg" alt="مسبّحة من مطعم حمادة" loading="lazy" decoding="async" width="360" height="360"></div>
+  <div class="dish__body">
+    <h4 class="dish__name">مسبّحة</h4>
+    <p class="dish__desc">حمص مهروس كريمي بالطحينة والليمون والثوم، مع رشّة زيت زيتون.</p>
+    <div class="dish__foot"><span class="dish__price"><bdi>1.390</bdi> <small>د.أ</small></span>
+    <a class="dish__order" href="https://www.talabat.com/jordan/restaurant/31336/hamada-gardens-street" target="_blank" rel="noopener" aria-label="اطلب مسبّحة من طلبات">اطلب</a></div>
+  </div>
+</article><article class="dish glass" data-reveal="scale">
+  <div class="dish__media"><img src="images/menu/hummus-fatteh.jpg" alt="فتة حمص من مطعم حمادة" loading="lazy" decoding="async" width="360" height="360"></div>
+  <div class="dish__body">
+    <h4 class="dish__name">فتة حمص</h4>
+    <p class="dish__desc">طبقات من الخبز المحمّص مع الحمص والإضافات الشهية.</p>
+    <div class="dish__foot"><span class="dish__price"><bdi>2.780</bdi> <small>د.أ</small></span>
+    <a class="dish__order" href="https://www.talabat.com/jordan/restaurant/31336/hamada-gardens-street" target="_blank" rel="noopener" aria-label="اطلب فتة حمص من طلبات">اطلب</a></div>
+  </div>
+</article><article class="dish glass" data-reveal="scale">
+  <div class="dish__media"><img src="images/menu/kodosia.jpg" alt="قدسية من مطعم حمادة" loading="lazy" decoding="async" width="360" height="360"></div>
+  <div class="dish__body">
+    <h4 class="dish__name">قدسية</h4>
+    <p class="dish__desc">طبق شامي أصيل بنكهة غنية، يجمع الحمص والفول.</p>
+    <div class="dish__foot"><span class="dish__price"><bdi>1.390</bdi> <small>د.أ</small></span>
+    <a class="dish__order" href="https://www.talabat.com/jordan/restaurant/31336/hamada-gardens-street" target="_blank" rel="noopener" aria-label="اطلب قدسية من طلبات">اطلب</a></div>
+  </div>
+</article><article class="dish glass" data-reveal="scale">
+  <div class="dish__media"><img src="images/menu/muttabal.jpg" alt="متبّل من مطعم حمادة" loading="lazy" decoding="async" width="360" height="360"></div>
+  <div class="dish__body">
+    <h4 class="dish__name">متبّل</h4>
+    <p class="dish__desc">باذنجان مشوي مهروس بالطحينة والثوم وعصير الليمون.</p>
+    <div class="dish__foot"><span class="dish__price"><bdi>1.390</bdi> <small>د.أ</small></span>
+    <a class="dish__order" href="https://www.talabat.com/jordan/restaurant/31336/hamada-gardens-street" target="_blank" rel="noopener" aria-label="اطلب متبّل من طلبات">اطلب</a></div>
+  </div>
+</article><article class="dish glass" data-reveal="scale">
+  <div class="dish__media"><img src="images/menu/baba-ghanoug.jpg" alt="بابا غنوج من مطعم حمادة" loading="lazy" decoding="async" width="360" height="360"></div>
+  <div class="dish__body">
+    <h4 class="dish__name">بابا غنوج</h4>
+    <p class="dish__desc">باذنجان مشوي مهروس مع الخضار، طبق جانبي مثالي.</p>
+    <div class="dish__foot"><span class="dish__price"><bdi>1.390</bdi> <small>د.أ</small></span>
+    <a class="dish__order" href="https://www.talabat.com/jordan/restaurant/31336/hamada-gardens-street" target="_blank" rel="noopener" aria-label="اطلب بابا غنوج من طلبات">اطلب</a></div>
+  </div>
+</article><article class="dish glass" data-reveal="scale">
+  <div class="dish__media"><img src="images/menu/tahini-salad.jpg" alt="سلطة طحينة من مطعم حمادة" loading="lazy" decoding="async" width="360" height="360"></div>
+  <div class="dish__body">
+    <h4 class="dish__name">سلطة طحينة</h4>
+    <p class="dish__desc">سلطة شرقية كلاسيكية بالطحينة.</p>
+    <div class="dish__foot"><span class="dish__price"><bdi>1.390</bdi> <small>د.أ</small></span>
+    <a class="dish__order" href="https://www.talabat.com/jordan/restaurant/31336/hamada-gardens-street" target="_blank" rel="noopener" aria-label="اطلب سلطة طحينة من طلبات">اطلب</a></div>
+  </div>
+</article></div>
+</section><section class="menu-panel" role="tabpanel" id="panel-falafel" aria-labelledby="tab-falafel">
+  <header class="menu-panel__head"><h3 class="menu-panel__title">الفلافل والساندويشات</h3><p>مقرمشة من برّا وطرية من جوّا</p></header>
+  <div class="dish-grid" data-stagger><article class="dish glass" data-reveal="scale">
+  <div class="dish__media"><img src="images/menu/falafel-sandwich.jpg" alt="ساندويش فلافل من مطعم حمادة" loading="lazy" decoding="async" width="360" height="360"></div>
+  <div class="dish__body">
+    <h4 class="dish__name">ساندويش فلافل</h4>
+    <p class="dish__desc">فلافل طازجة بالخبز مع السلطة والطحينة والمخلل.</p>
+    <div class="dish__foot"><span class="dish__price"><bdi>0.810</bdi> <small>د.أ</small></span>
+    <a class="dish__order" href="https://www.talabat.com/jordan/restaurant/31336/hamada-gardens-street" target="_blank" rel="noopener" aria-label="اطلب ساندويش فلافل من طلبات">اطلب</a></div>
+  </div>
+</article><article class="dish glass" data-reveal="scale">
+  <div class="dish__media"><img src="images/menu/falafel.jpg" alt="فلافل من مطعم حمادة" loading="lazy" decoding="async" width="360" height="360"></div>
+  <div class="dish__body">
+    <h4 class="dish__name">فلافل</h4>
+    <p class="dish__desc">أقراص فلافل ذهبية مقرمشة، نباتية 100%.</p>
+    <div class="dish__foot"><span class="dish__price"><bdi>0.600</bdi> <small>د.أ</small></span>
+    <a class="dish__order" href="https://www.talabat.com/jordan/restaurant/31336/hamada-gardens-street" target="_blank" rel="noopener" aria-label="اطلب فلافل من طلبات">اطلب</a></div>
+  </div>
+</article><article class="dish glass" data-reveal="scale">
+  <div class="dish__media"><img src="images/menu/stuffed-falafel.jpg" alt="فلافل محشية من مطعم حمادة" loading="lazy" decoding="async" width="360" height="360"></div>
+  <div class="dish__body">
+    <h4 class="dish__name">فلافل محشية</h4>
+    <p class="dish__desc">حبة فلافل محشية مقرمشة ومغطاة بالسمسم (السعر للحبة).</p>
+    <div class="dish__foot"><span class="dish__price"><bdi>0.260</bdi> <small>د.أ</small></span>
+    <a class="dish__order" href="https://www.talabat.com/jordan/restaurant/31336/hamada-gardens-street" target="_blank" rel="noopener" aria-label="اطلب فلافل محشية من طلبات">اطلب</a></div>
+  </div>
+</article><article class="dish glass" data-reveal="scale">
+  <div class="dish__media"><img src="images/menu/falafel-dough.jpg" alt="عجينة فلافل من مطعم حمادة" loading="lazy" decoding="async" width="360" height="360"></div>
+  <div class="dish__body">
+    <h4 class="dish__name">عجينة فلافل</h4>
+    <p class="dish__desc">عجينة فلافل بالخضار جاهزة للقلي في البيت.</p>
+    <div class="dish__foot"><span class="dish__price"><bdi>2.150</bdi> <small>د.أ</small></span>
+    <a class="dish__order" href="https://www.talabat.com/jordan/restaurant/31336/hamada-gardens-street" target="_blank" rel="noopener" aria-label="اطلب عجينة فلافل من طلبات">اطلب</a></div>
+  </div>
+</article></div>
+</section><section class="menu-panel" role="tabpanel" id="panel-meals" aria-labelledby="tab-meals">
+  <header class="menu-panel__head"><h3 class="menu-panel__title">الوجبات والسفرات</h3><p>لشخص واحد… أو للعيلة كلها</p></header>
+  <div class="dish-grid" data-stagger><article class="dish glass" data-reveal="scale">
+  <div class="dish__media"><img src="images/menu/hamada-meal.jpg" alt="وجبة حمادة (فردية) من مطعم حمادة" loading="lazy" decoding="async" width="360" height="360"></div>
+  <div class="dish__body">
+    <h4 class="dish__name">وجبة حمادة (فردية)</h4>
+    <p class="dish__desc">ساندويش صمون + بطاطا + مخلل + كولا.</p>
+    <div class="dish__foot"><span class="dish__price"><bdi>2.000</bdi> <small>د.أ</small></span>
+    <a class="dish__order" href="https://www.talabat.com/jordan/restaurant/31336/hamada-gardens-street" target="_blank" rel="noopener" aria-label="اطلب وجبة حمادة (فردية) من طلبات">اطلب</a></div>
+  </div>
+</article><article class="dish glass" data-reveal="scale">
+  <div class="dish__media"><img src="images/menu/kids-meal.jpg" alt="وجبة حمادة للأطفال من مطعم حمادة" loading="lazy" decoding="async" width="360" height="360"></div>
+  <div class="dish__body">
+    <h4 class="dish__name">وجبة حمادة للأطفال</h4>
+    <p class="dish__desc">ساندويش راب + بطاطا + عصير + لعبة من الألعاب المتوفرة في الفروع.</p>
+    <div class="dish__foot"><span class="dish__price"><bdi>1.750</bdi> <small>د.أ</small></span>
+    <a class="dish__order" href="https://www.talabat.com/jordan/restaurant/31336/hamada-gardens-street" target="_blank" rel="noopener" aria-label="اطلب وجبة حمادة للأطفال من طلبات">اطلب</a></div>
+  </div>
+</article><article class="dish glass" data-reveal="scale">
+  <div class="dish__media"><img src="images/menu/meal-6.jpg" alt="وجبة 6 ساندويشات صغيرة من مطعم حمادة" loading="lazy" decoding="async" width="360" height="360"></div>
+  <div class="dish__body">
+    <h4 class="dish__name">وجبة 6 ساندويشات صغيرة</h4>
+    <p class="dish__desc">6 ساندويشات برايز صغيرة + علبة مقبلات + 4 حبات فلافل + طراطور.</p>
+    <div class="dish__foot"><span class="dish__price"><bdi>3.250</bdi> <small>د.أ</small></span>
+    <a class="dish__order" href="https://www.talabat.com/jordan/restaurant/31336/hamada-gardens-street" target="_blank" rel="noopener" aria-label="اطلب وجبة 6 ساندويشات صغيرة من طلبات">اطلب</a></div>
+  </div>
+</article><article class="dish glass" data-reveal="scale">
+  <div class="dish__media"><img src="images/menu/meal-8.jpg" alt="وجبة 8 ساندويشات صغيرة من مطعم حمادة" loading="lazy" decoding="async" width="360" height="360"></div>
+  <div class="dish__body">
+    <h4 class="dish__name">وجبة 8 ساندويشات صغيرة</h4>
+    <p class="dish__desc">8 ساندويشات برايز صغيرة + علبة مقبلات + 4 حبات فلافل + طراطور.</p>
+    <div class="dish__foot"><span class="dish__price"><bdi>4.000</bdi> <small>د.أ</small></span>
+    <a class="dish__order" href="https://www.talabat.com/jordan/restaurant/31336/hamada-gardens-street" target="_blank" rel="noopener" aria-label="اطلب وجبة 8 ساندويشات صغيرة من طلبات">اطلب</a></div>
+  </div>
+</article><article class="dish glass" data-reveal="scale">
+  <div class="dish__media"><img src="images/menu/meal-10.jpg" alt="وجبة 10 ساندويشات صغيرة من مطعم حمادة" loading="lazy" decoding="async" width="360" height="360"></div>
+  <div class="dish__body">
+    <h4 class="dish__name">وجبة 10 ساندويشات صغيرة</h4>
+    <p class="dish__desc">10 ساندويشات برايز صغيرة + علبة مقبلات + 5 حبات فلافل + طراطور.</p>
+    <div class="dish__foot"><span class="dish__price"><bdi>5.000</bdi> <small>د.أ</small></span>
+    <a class="dish__order" href="https://www.talabat.com/jordan/restaurant/31336/hamada-gardens-street" target="_blank" rel="noopener" aria-label="اطلب وجبة 10 ساندويشات صغيرة من طلبات">اطلب</a></div>
+  </div>
+</article><article class="dish glass" data-reveal="scale">
+  <div class="dish__media"><img src="images/menu/box-family.jpg" alt="بوكس العائلة من مطعم حمادة" loading="lazy" decoding="async" width="360" height="360"></div>
+  <div class="dish__body">
+    <h4 class="dish__name">بوكس العائلة</h4>
+    <p class="dish__desc">فتة 560 مل + علبة حمص 400 مل + فول 400 مل + مقبلات.</p>
+    <div class="dish__foot"><span class="dish__price"><bdi>6.500</bdi> <small>د.أ</small></span>
+    <a class="dish__order" href="https://www.talabat.com/jordan/restaurant/31336/hamada-gardens-street" target="_blank" rel="noopener" aria-label="اطلب بوكس العائلة من طلبات">اطلب</a></div>
+  </div>
+</article><article class="dish glass" data-reveal="scale">
+  <div class="dish__media"><img src="images/menu/sufrat-hamada.jpg" alt="سفرة حمادة من مطعم حمادة" loading="lazy" decoding="async" width="360" height="360"></div>
+  <div class="dish__body">
+    <h4 class="dish__name">سفرة حمادة</h4>
+    <p class="dish__desc">فتة 775 مل + علبة حمص 400 مل + فول 400 مل + متبّل 400 مل + مقبلات.</p>
+    <div class="dish__foot"><span class="dish__price"><bdi>8.500</bdi> <small>د.أ</small></span>
+    <a class="dish__order" href="https://www.talabat.com/jordan/restaurant/31336/hamada-gardens-street" target="_blank" rel="noopener" aria-label="اطلب سفرة حمادة من طلبات">اطلب</a></div>
+  </div>
+</article></div>
+</section><section class="menu-panel" role="tabpanel" id="panel-extras" aria-labelledby="tab-extras">
+  <header class="menu-panel__head"><h3 class="menu-panel__title">الإضافات</h3><p>كمّل سفرتك</p></header>
+  <div class="dish-grid" data-stagger><article class="dish glass" data-reveal="scale">
+  <div class="dish__media"><img src="images/menu/bread.jpg" alt="خبز (10 أرغفة) من مطعم حمادة" loading="lazy" decoding="async" width="360" height="360"></div>
+  <div class="dish__body">
+    <h4 class="dish__name">خبز (10 أرغفة)</h4>
+    <p class="dish__desc">باكيت 10 أرغفة، مثالي للساندويشات أو مع الأطباق.</p>
+    <div class="dish__foot"><span class="dish__price"><bdi>0.500</bdi> <small>د.أ</small></span>
+    <a class="dish__order" href="https://www.talabat.com/jordan/restaurant/31336/hamada-gardens-street" target="_blank" rel="noopener" aria-label="اطلب خبز (10 أرغفة) من طلبات">اطلب</a></div>
+  </div>
+</article><article class="dish glass" data-reveal="scale">
+  <div class="dish__media"><img src="images/menu/pickle.jpg" alt="مخلل من مطعم حمادة" loading="lazy" decoding="async" width="360" height="360"></div>
+  <div class="dish__body">
+    <h4 class="dish__name">مخلل</h4>
+    <p class="dish__desc">طبق مخلل كلاسيكي بنكهة مميزة.</p>
+    <div class="dish__foot"><span class="dish__price"><bdi>1.000</bdi> <small>د.أ</small></span>
+    <a class="dish__order" href="https://www.talabat.com/jordan/restaurant/31336/hamada-gardens-street" target="_blank" rel="noopener" aria-label="اطلب مخلل من طلبات">اطلب</a></div>
+  </div>
+</article></div>
+</section><section class="menu-panel" role="tabpanel" id="panel-drinks" aria-labelledby="tab-drinks">
+  <header class="menu-panel__head"><h3 class="menu-panel__title">المشروبات</h3><p>باردة ومنعشة</p></header>
+  <div class="dish-grid" data-stagger><article class="dish glass" data-reveal="scale">
+  <div class="dish__media"><img src="images/menu/juice.jpg" alt="عصير طبيعي من مطعم حمادة" loading="lazy" decoding="async" width="360" height="360"></div>
+  <div class="dish__body">
+    <h4 class="dish__name">عصير طبيعي</h4>
+    <p class="dish__desc">عصير فواكه طازج.</p>
+    <div class="dish__foot"><span class="dish__price"><bdi>0.600</bdi> <small>د.أ</small></span>
+    <a class="dish__order" href="https://www.talabat.com/jordan/restaurant/31336/hamada-gardens-street" target="_blank" rel="noopener" aria-label="اطلب عصير طبيعي من طلبات">اطلب</a></div>
+  </div>
+</article><article class="dish glass" data-reveal="scale">
+  <div class="dish__media"><img src="images/menu/matrix-cola.jpg" alt="ماتركس كولا من مطعم حمادة" loading="lazy" decoding="async" width="360" height="360"></div>
+  <div class="dish__body">
+    <h4 class="dish__name">ماتركس كولا</h4>
+    <p class="dish__desc">مشروب غازي بنكهة الكولا.</p>
+    <div class="dish__foot"><span class="dish__price"><bdi>0.430</bdi> <small>د.أ</small></span>
+    <a class="dish__order" href="https://www.talabat.com/jordan/restaurant/31336/hamada-gardens-street" target="_blank" rel="noopener" aria-label="اطلب ماتركس كولا من طلبات">اطلب</a></div>
+  </div>
+</article><article class="dish glass" data-reveal="scale">
+  <div class="dish__media"><img src="images/menu/matrix-up.jpg" alt="ماتركس أب من مطعم حمادة" loading="lazy" decoding="async" width="360" height="360"></div>
+  <div class="dish__body">
+    <h4 class="dish__name">ماتركس أب</h4>
+    <p class="dish__desc">مشروب غازي منعش بنكهة الليمون.</p>
+    <div class="dish__foot"><span class="dish__price"><bdi>0.460</bdi> <small>د.أ</small></span>
+    <a class="dish__order" href="https://www.talabat.com/jordan/restaurant/31336/hamada-gardens-street" target="_blank" rel="noopener" aria-label="اطلب ماتركس أب من طلبات">اطلب</a></div>
+  </div>
+</article><article class="dish glass" data-reveal="scale">
+  <div class="dish__media"><img src="images/menu/water.jpg" alt="مياه معدنية من مطعم حمادة" loading="lazy" decoding="async" width="360" height="360"></div>
+  <div class="dish__body">
+    <h4 class="dish__name">مياه معدنية</h4>
+    <p class="dish__desc">عبوة 500 مل.</p>
+    <div class="dish__foot"><span class="dish__price"><bdi>0.340</bdi> <small>د.أ</small></span>
+    <a class="dish__order" href="https://www.talabat.com/jordan/restaurant/31336/hamada-gardens-street" target="_blank" rel="noopener" aria-label="اطلب مياه معدنية من طلبات">اطلب</a></div>
+  </div>
+</article></div>
+</section></div></div>
+  </div>
+</section>
+
+<!-- ============ BRANCHES MAP ============ -->
+<section class="section branches" id="branches">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow" data-reveal="up"><span class="eyebrow__dot"></span> فروعنا</p>
+      <h2 class="section-title" data-reveal="up"><span class="u-line">23 فرع</span> في عمّان… واحد منهم جنبك</h2>
+      <p class="section-sub" data-reveal="up">اكبس على أي دبوس عشان تشوف الفرع وتاخد الاتجاهات.</p>
+    </div>
+    <div class="branches__layout">
+      <div class="map glass" id="map" data-reveal="scale">
+        <div class="map__canvas">
+          <svg class="map-svg" viewBox="0 0 1000 1130" role="img" aria-label="خريطة مرسومة لمدينة عمّان توضّح مواقع فروع حمادة" preserveAspectRatio="xMidYMid meet"><defs><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#b83b3d" opacity=".10"/></pattern><radialGradient id="vign" cx="50%" cy="45%" r="70%"><stop offset="60%" stop-color="#fffae7" stop-opacity="0"/><stop offset="100%" stop-color="#e9d4ad" stop-opacity=".75"/></radialGradient></defs><rect width="1000" height="1130" fill="#fbf2dc"/><rect width="1000" height="1130" fill="url(#dots)"/><ellipse cx="354" cy="516" rx="78" ry="60" fill="none" stroke="#86a23f" stroke-opacity="0.22" stroke-width="1.4"/><ellipse cx="354" cy="516" rx="121" ry="93" fill="none" stroke="#86a23f" stroke-opacity="0.16" stroke-width="1.4"/><ellipse cx="354" cy="516" rx="164" ry="126" fill="none" stroke="#86a23f" stroke-opacity="0.10" stroke-width="1.4"/><ellipse cx="396" cy="639" rx="62" ry="48" fill="none" stroke="#86a23f" stroke-opacity="0.22" stroke-width="1.4"/><ellipse cx="396" cy="639" rx="97" ry="74" fill="none" stroke="#86a23f" stroke-opacity="0.16" stroke-width="1.4"/><ellipse cx="396" cy="639" rx="131" ry="101" fill="none" stroke="#86a23f" stroke-opacity="0.10" stroke-width="1.4"/><ellipse cx="250" cy="344" rx="91" ry="70" fill="none" stroke="#86a23f" stroke-opacity="0.22" stroke-width="1.4"/><ellipse cx="250" cy="344" rx="141" ry="108" fill="none" stroke="#86a23f" stroke-opacity="0.16" stroke-width="1.4"/><ellipse cx="250" cy="344" rx="191" ry="147" fill="none" stroke="#86a23f" stroke-opacity="0.10" stroke-width="1.4"/><ellipse cx="583" cy="835" rx="83" ry="64" fill="none" stroke="#86a23f" stroke-opacity="0.22" stroke-width="1.4"/><ellipse cx="583" cy="835" rx="129" ry="99" fill="none" stroke="#86a23f" stroke-opacity="0.16" stroke-width="1.4"/><ellipse cx="583" cy="835" rx="175" ry="134" fill="none" stroke="#86a23f" stroke-opacity="0.10" stroke-width="1.4"/><ellipse cx="396" cy="172" rx="68" ry="52" fill="none" stroke="#86a23f" stroke-opacity="0.22" stroke-width="1.4"/><ellipse cx="396" cy="172" rx="105" ry="81" fill="none" stroke="#86a23f" stroke-opacity="0.16" stroke-width="1.4"/><ellipse cx="396" cy="172" rx="142" ry="109" fill="none" stroke="#86a23f" stroke-opacity="0.10" stroke-width="1.4"/><ellipse cx="208" cy="737" rx="75" ry="58" fill="none" stroke="#86a23f" stroke-opacity="0.22" stroke-width="1.4"/><ellipse cx="208" cy="737" rx="117" ry="90" fill="none" stroke="#86a23f" stroke-opacity="0.16" stroke-width="1.4"/><ellipse cx="208" cy="737" rx="158" ry="122" fill="none" stroke="#86a23f" stroke-opacity="0.10" stroke-width="1.4"/><path d="M562.5,584.7 Q625.0,550.3 656.3,515.9 Q687.5,481.5 729.2,437.3 Q770.8,393.0 802.1,343.9 Q833.3,294.8 875.0,245.7 Q916.7,196.5 958.3,147.4 L1000.0,98.3" fill="none" stroke="#8fb5b0" stroke-opacity=".55" stroke-width="9" stroke-linecap="round"/><path class="road road-minor" d="M333.3,466.7 Q250.0,471.7 208.3,476.6 Q166.7,481.5 125.0,486.4 L83.3,491.3"/><path class="road road-minor" d="M500.0,687.8 Q416.7,712.4 375.0,729.6 Q333.3,746.8 291.7,766.4 Q250.0,786.1 197.9,822.9 L145.8,859.8"/><path class="road road-minor" d="M541.7,393.0 Q437.5,417.6 385.4,425.0 Q333.3,432.3 270.8,412.7 Q208.3,393.0 166.7,380.8 L125.0,368.5"/><path class="road road-minor" d="M541.7,285.0 Q416.7,294.8 354.2,289.9 Q291.7,285.0 250.0,277.6 L208.3,270.2"/><path class="road road-minor" d="M562.5,589.6 Q541.7,663.3 572.9,700.1 Q604.2,737.0 635.4,773.8 L666.7,810.7"/><path class="road road-minor" d="M250.0,540.4 Q208.3,491.3 208.3,454.5 Q208.3,417.6 197.9,380.8 L187.5,343.9"/><path class="road road-casing" d="M562.5,579.7 Q437.5,565.0 385.4,562.5 Q333.3,560.1 281.3,565.0 Q229.2,569.9 156.3,565.0 L83.3,560.1"/><path class="road road-main" d="M562.5,579.7 Q437.5,565.0 385.4,562.5 Q333.3,560.1 281.3,565.0 Q229.2,569.9 156.3,565.0 L83.3,560.1"/><path class="road road-casing" d="M258.3,550.3 Q308.3,687.8 333.3,761.5 Q358.3,835.2 370.8,908.9 Q383.3,982.6 410.4,1056.3 L437.5,1130.0"/><path class="road road-main" d="M258.3,550.3 Q308.3,687.8 333.3,761.5 Q358.3,835.2 370.8,908.9 Q383.3,982.6 410.4,1056.3 L437.5,1130.0"/><path class="road road-casing" d="M479.2,515.9 Q395.8,417.6 368.8,368.5 Q341.7,319.3 329.2,257.9 Q316.7,196.5 304.2,122.8 L291.7,49.1"/><path class="road road-main" d="M479.2,515.9 Q395.8,417.6 368.8,368.5 Q341.7,319.3 329.2,257.9 Q316.7,196.5 304.2,122.8 L291.7,49.1"/><path class="road road-casing" d="M300.0,466.7 Q275.0,393.0 254.2,356.2 Q233.3,319.3 204.2,282.5 Q175.0,245.7 139.6,208.8 L104.2,172.0"/><path class="road road-main" d="M300.0,466.7 Q275.0,393.0 254.2,356.2 Q233.3,319.3 204.2,282.5 Q175.0,245.7 139.6,208.8 L104.2,172.0"/><path class="road road-casing" d="M625.0,638.7 Q708.3,737.0 750.0,786.1 Q791.7,835.2 833.3,884.3 Q875.0,933.5 916.7,970.3 L958.3,1007.2"/><path class="road road-main" d="M625.0,638.7 Q708.3,737.0 750.0,786.1 Q791.7,835.2 833.3,884.3 Q875.0,933.5 916.7,970.3 L958.3,1007.2"/><path class="road road-casing" d="M562.5,491.3 Q520.8,368.5 506.3,307.1 Q491.7,245.7 479.2,172.0 Q466.7,98.3 462.5,49.1 L458.3,0.0"/><path class="road road-main" d="M562.5,491.3 Q520.8,368.5 506.3,307.1 Q491.7,245.7 479.2,172.0 Q466.7,98.3 462.5,49.1 L458.3,0.0"/><g class="map-poi"><circle cx="563" cy="585" r="9" fill="#86a23f"/><circle cx="563" cy="585" r="18" fill="none" stroke="#86a23f" stroke-opacity=".4" stroke-width="2"/><text x="589" y="593" text-anchor="start">وسط البلد</text></g><text class="map-area" x="625" y="1042" text-anchor="end">جنوب عمّان</text><text class="map-area" x="83" y="49" text-anchor="end">شمال غرب عمّان</text><g class="map-compass" transform="translate(920,86)"><circle r="44" fill="#fffae7" stroke="#b83b3d" stroke-opacity=".35"/><path d="M0,-34 L9,0 L0,8 L-9,0Z" fill="#b83b3d"/><path d="M0,34 L9,0 L0,-8 L-9,0Z" fill="#86a23f" opacity=".7"/><text y="-50" text-anchor="middle">ش</text></g><rect width="1000" height="1130" fill="url(#vign)"/><text class="map-title" x="50" y="1080" text-anchor="end">عمّان</text></svg>
+          <div class="map__pins" id="mapPins"><button class="pin pin--l" style="--x:47.92%;--y:10.87%;--i:0" data-branch="0" data-name="شفا بدران" data-en="Shafa Badran" data-dir="https://www.google.com/maps/search/?api=1&query=Hamada%20Restaurant%20Shafa%20Badran%20Amman" aria-label="فرع شفا بدران"><span class="pin__dot"><span class="pin__core"></span></span><span class="pin__label">شفا بدران</span></button><button class="pin pin--r" style="--x:30.83%;--y:36.09%;--i:1" data-branch="1" data-name="الجاردنز" data-en="Gardens" data-dir="https://www.google.com/maps/search/?api=1&query=Hamada%20Restaurant%20Gardens%20Amman" aria-label="فرع الجاردنز"><span class="pin__dot"><span class="pin__core"></span></span><span class="pin__label">الجاردنز</span></button><button class="pin pin--l" style="--x:17.50%;--y:30.87%;--i:2" data-branch="2" data-name="خلدا" data-en="Khalda" data-dir="https://www.google.com/maps/search/?api=1&query=Hamada%20Restaurant%20Khalda%20Amman" aria-label="فرع خلدا"><span class="pin__dot"><span class="pin__core"></span></span><span class="pin__label">خلدا</span></button><button class="pin pin--t" style="--x:24.17%;--y:33.04%;--i:3" data-branch="3" data-name="تلاع العلي" data-en="Tla Al Ali" data-dir="https://www.google.com/maps/search/?api=1&query=Hamada%20Restaurant%20Tla%20Al%20Ali%20Amman" aria-label="فرع تلاع العلي"><span class="pin__dot"><span class="pin__core"></span></span><span class="pin__label">تلاع العلي</span></button><button class="pin pin--r" style="--x:56.25%;--y:26.96%;--i:4" data-branch="4" data-name="طبربور" data-en="Tabarbour" data-dir="https://www.google.com/maps/search/?api=1&query=Hamada%20Restaurant%20Tabarbour%20Amman" aria-label="فرع طبربور"><span class="pin__dot"><span class="pin__core"></span></span><span class="pin__label">طبربور</span></button><button class="pin pin--r" style="--x:46.25%;--y:46.96%;--i:5" data-branch="5" data-name="العبدلي" data-en="Abdali" data-dir="https://www.google.com/maps/search/?api=1&query=Hamada%20Restaurant%20Abdali%20Amman" aria-label="فرع العبدلي"><span class="pin__dot"><span class="pin__core"></span></span><span class="pin__label">العبدلي</span></button><button class="pin pin--r" style="--x:40.83%;--y:42.61%;--i:6" data-branch="6" data-name="الشميساني" data-en="Shmeisani" data-dir="https://www.google.com/maps/search/?api=1&query=Hamada%20Restaurant%20Shmeisani%20Amman" aria-label="فرع الشميساني"><span class="pin__dot"><span class="pin__core"></span></span><span class="pin__label">الشميساني</span></button><button class="pin pin--b" style="--x:31.67%;--y:40.43%;--i:7" data-branch="7" data-name="الرابية" data-en="Rabieh" data-dir="https://www.google.com/maps/search/?api=1&query=Hamada%20Restaurant%20Rabieh%20Amman" aria-label="فرع الرابية"><span class="pin__dot"><span class="pin__core"></span></span><span class="pin__label">الرابية</span></button><button class="pin pin--r" style="--x:35.00%;--y:54.78%;--i:8" data-branch="8" data-name="عبدون" data-en="Abdoun" data-dir="https://www.google.com/maps/search/?api=1&query=Hamada%20Restaurant%20Abdoun%20Amman" aria-label="فرع عبدون"><span class="pin__dot"><span class="pin__core"></span></span><span class="pin__label">عبدون</span></button><button class="pin pin--l" style="--x:23.75%;--y:48.70%;--i:9" data-branch="9" data-name="الصويفية" data-en="Sweifieh" data-dir="https://www.google.com/maps/search/?api=1&query=Hamada%20Restaurant%20Sweifieh%20Amman" aria-label="فرع الصويفية"><span class="pin__dot"><span class="pin__core"></span></span><span class="pin__label">الصويفية</span></button><button class="pin pin--b" style="--x:28.33%;--y:53.04%;--i:10" data-branch="10" data-name="الدوار السابع" data-en="7th Circle" data-dir="https://www.google.com/maps/search/?api=1&query=Hamada%20Restaurant%207th%20Circle%20Amman" aria-label="فرع الدوار السابع"><span class="pin__dot"><span class="pin__core"></span></span><span class="pin__label">الدوار السابع</span></button><button class="pin pin--l" style="--x:18.33%;--y:37.39%;--i:11" data-branch="11" data-name="أم السماق" data-en="Um Al Summaq" data-dir="https://www.google.com/maps/search/?api=1&query=Hamada%20Restaurant%20Um%20Al%20Summaq%20Amman" aria-label="فرع أم السماق"><span class="pin__dot"><span class="pin__core"></span></span><span class="pin__label">أم السماق</span></button><button class="pin pin--r" style="--x:30.00%;--y:20.87%;--i:12" data-branch="12" data-name="الجبيهة" data-en="Jubeiha" data-dir="https://www.google.com/maps/search/?api=1&query=Hamada%20Restaurant%20Jubeiha%20Amman" aria-label="فرع الجبيهة"><span class="pin__dot"><span class="pin__core"></span></span><span class="pin__label">الجبيهة</span></button><button class="pin pin--l" style="--x:16.67%;--y:20.00%;--i:13" data-branch="13" data-name="صويلح" data-en="Sweileh" data-dir="https://www.google.com/maps/search/?api=1&query=Hamada%20Restaurant%20Sweileh%20Amman" aria-label="فرع صويلح"><span class="pin__dot"><span class="pin__core"></span></span><span class="pin__label">صويلح</span></button><button class="pin pin--r" style="--x:44.17%;--y:35.65%;--i:14" data-branch="14" data-name="المدينة الرياضية" data-en="Sports City" data-dir="https://www.google.com/maps/search/?api=1&query=Hamada%20Restaurant%20Sports%20City%20Amman" aria-label="فرع المدينة الرياضية"><span class="pin__dot"><span class="pin__core"></span></span><span class="pin__label">المدينة الرياضية</span></button><button class="pin pin--r" style="--x:28.75%;--y:26.96%;--i:15" data-branch="15" data-name="ضاحية الرشيد" data-en="Dahiyat Al Rasheed" data-dir="https://www.google.com/maps/search/?api=1&query=Hamada%20Restaurant%20Dahiyat%20Al%20Rasheed%20Amman" aria-label="فرع ضاحية الرشيد"><span class="pin__dot"><span class="pin__core"></span></span><span class="pin__label">ضاحية الرشيد</span></button><button class="pin pin--r" style="--x:49.58%;--y:61.74%;--i:16" data-branch="16" data-name="حي الياسمين" data-en="Hay Al Yasmeen" data-dir="https://www.google.com/maps/search/?api=1&query=Hamada%20Restaurant%20Hay%20Al%20Yasmeen%20Amman" aria-label="فرع حي الياسمين"><span class="pin__dot"><span class="pin__core"></span></span><span class="pin__label">حي الياسمين</span></button><button class="pin pin--r" style="--x:43.33%;--y:57.39%;--i:17" data-branch="17" data-name="حي نزال" data-en="Hay Nazzal" data-dir="https://www.google.com/maps/search/?api=1&query=Hamada%20Restaurant%20Hay%20Nazzal%20Amman" aria-label="فرع حي نزال"><span class="pin__dot"><span class="pin__core"></span></span><span class="pin__label">حي نزال</span></button><button class="pin pin--r" style="--x:38.33%;--y:69.13%;--i:18" data-branch="18" data-name="المقابلين" data-en="Muqabalain" data-dir="https://www.google.com/maps/search/?api=1&query=Hamada%20Restaurant%20Muqabalain%20Amman" aria-label="فرع المقابلين"><span class="pin__dot"><span class="pin__core"></span></span><span class="pin__label">المقابلين</span></button><button class="pin pin--r" style="--x:12.50%;--y:78.26%;--i:19" data-branch="19" data-name="مرج الحمام" data-en="Marj Al Hamam" data-dir="https://www.google.com/maps/search/?api=1&query=Hamada%20Restaurant%20Marj%20Al%20Hamam%20Amman" aria-label="فرع مرج الحمام"><span class="pin__dot"><span class="pin__core"></span></span><span class="pin__label">مرج الحمام</span></button><button class="pin pin--r" style="--x:35.00%;--y:85.22%;--i:20" data-branch="20" data-name="شارع المطار" data-en="Airport Road" data-dir="https://www.google.com/maps/search/?api=1&query=Hamada%20Restaurant%20Airport%20Road%20Amman" aria-label="فرع شارع المطار"><span class="pin__dot"><span class="pin__core"></span></span><span class="pin__label">شارع المطار</span></button><button class="pin pin--r" style="--x:68.75%;--y:71.74%;--i:21" data-branch="21" data-name="أبو علندا" data-en="Abu Alanda" data-dir="https://www.google.com/maps/search/?api=1&query=Hamada%20Restaurant%20Abu%20Alanda%20Amman" aria-label="فرع أبو علندا"><span class="pin__dot"><span class="pin__core"></span></span><span class="pin__label">أبو علندا</span></button><button class="pin pin--l" style="--x:87.50%;--y:86.09%;--i:22" data-branch="22" data-name="سحاب" data-en="Sahab" data-dir="https://www.google.com/maps/search/?api=1&query=Hamada%20Restaurant%20Sahab%20Amman" aria-label="فرع سحاب"><span class="pin__dot"><span class="pin__core"></span></span><span class="pin__label">سحاب</span></button></div>
+          <div class="map-card glass" id="mapCard" role="dialog" aria-modal="false" aria-labelledby="mapCardTitle" hidden>
+            <button class="map-card__close" type="button" aria-label="إغلاق">×</button>
+            <p class="map-card__kicker">فرع مطعم حمادة</p>
+            <h3 class="map-card__title" id="mapCardTitle">—</h3>
+            <p class="map-card__note">الموقع على الخريطة تقريبي حسب المنطقة.</p>
+            <div class="map-card__actions">
+              <a class="btn btn--primary btn--sm" id="mapCardDir" href="#" target="_blank" rel="noopener">احصل على الاتجاهات</a>
+              <a class="btn btn--ghost btn--sm" href="https://www.talabat.com/jordan/restaurant/31336/hamada-gardens-street" target="_blank" rel="noopener">اطلب من طلبات</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <aside class="branch-side glass" data-reveal="left">
+        <h3 class="branch-side__title">اختار الفرع</h3>
+        <ul class="branch-chips"><li><button class="branch-chip" data-branch="0">شفا بدران</button></li><li><button class="branch-chip" data-branch="1">الجاردنز</button></li><li><button class="branch-chip" data-branch="2">خلدا</button></li><li><button class="branch-chip" data-branch="3">تلاع العلي</button></li><li><button class="branch-chip" data-branch="4">طبربور</button></li><li><button class="branch-chip" data-branch="5">العبدلي</button></li><li><button class="branch-chip" data-branch="6">الشميساني</button></li><li><button class="branch-chip" data-branch="7">الرابية</button></li><li><button class="branch-chip" data-branch="8">عبدون</button></li><li><button class="branch-chip" data-branch="9">الصويفية</button></li><li><button class="branch-chip" data-branch="10">الدوار السابع</button></li><li><button class="branch-chip" data-branch="11">أم السماق</button></li><li><button class="branch-chip" data-branch="12">الجبيهة</button></li><li><button class="branch-chip" data-branch="13">صويلح</button></li><li><button class="branch-chip" data-branch="14">المدينة الرياضية</button></li><li><button class="branch-chip" data-branch="15">ضاحية الرشيد</button></li><li><button class="branch-chip" data-branch="16">حي الياسمين</button></li><li><button class="branch-chip" data-branch="17">حي نزال</button></li><li><button class="branch-chip" data-branch="18">المقابلين</button></li><li><button class="branch-chip" data-branch="19">مرج الحمام</button></li><li><button class="branch-chip" data-branch="20">شارع المطار</button></li><li><button class="branch-chip" data-branch="21">أبو علندا</button></li><li><button class="branch-chip" data-branch="22">سحاب</button></li></ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="section gallery" id="gallery">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow" data-reveal="up"><span class="eyebrow__dot"></span> من عملائنا</p>
+      <h2 class="section-title" data-reveal="up">لحظات <span class="u-line">حمادة</span> بعيون زبائننا</h2>
+    </div>
+  </div>
+  <div class="marquee" data-reveal="up" tabindex="0" aria-label="صور من عملائنا">
+    <div class="marquee__track"><figure class="slide"><img src="images/gallery/guest-1.jpg" alt="صورة شاركها أحد عملاء مطعم حمادة" loading="lazy" decoding="async"></figure><figure class="slide"><img src="images/gallery/guest-3.jpg" alt="صورة شاركها أحد عملاء مطعم حمادة" loading="lazy" decoding="async"></figure><figure class="slide"><img src="images/gallery/guest-2.jpg" alt="صورة شاركها أحد عملاء مطعم حمادة" loading="lazy" decoding="async"></figure><figure class="slide"><img src="images/gallery/guest-5.jpg" alt="صورة شاركها أحد عملاء مطعم حمادة" loading="lazy" decoding="async"></figure><figure class="slide"><img src="images/gallery/guest-6.jpg" alt="صورة شاركها أحد عملاء مطعم حمادة" loading="lazy" decoding="async"></figure><figure class="slide"><img src="images/gallery/guest-4.jpg" alt="صورة شاركها أحد عملاء مطعم حمادة" loading="lazy" decoding="async"></figure><figure class="slide" aria-hidden="true"><img src="images/gallery/guest-1.jpg" alt="صورة شاركها أحد عملاء مطعم حمادة" loading="lazy" decoding="async"></figure><figure class="slide" aria-hidden="true"><img src="images/gallery/guest-3.jpg" alt="صورة شاركها أحد عملاء مطعم حمادة" loading="lazy" decoding="async"></figure><figure class="slide" aria-hidden="true"><img src="images/gallery/guest-2.jpg" alt="صورة شاركها أحد عملاء مطعم حمادة" loading="lazy" decoding="async"></figure><figure class="slide" aria-hidden="true"><img src="images/gallery/guest-5.jpg" alt="صورة شاركها أحد عملاء مطعم حمادة" loading="lazy" decoding="async"></figure><figure class="slide" aria-hidden="true"><img src="images/gallery/guest-6.jpg" alt="صورة شاركها أحد عملاء مطعم حمادة" loading="lazy" decoding="async"></figure><figure class="slide" aria-hidden="true"><img src="images/gallery/guest-4.jpg" alt="صورة شاركها أحد عملاء مطعم حمادة" loading="lazy" decoding="async"></figure></div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section contact" id="contact">
+  <div class="container contact__grid">
+    <div class="contact__main glass" data-reveal="right">
+      <p class="eyebrow"><span class="eyebrow__dot"></span> للتواصل معنا</p>
+      <h2 class="section-title">جوعان؟ <span class="u-line">احكي معنا</span></h2>
+      <a class="contact__phone" href="tel:+962798800033" dir="ltr">0798800033</a>
+      <div class="contact__actions">
+        <a class="btn btn--primary btn--lg" href="tel:+962798800033"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z"/></svg>اتصل بنا</a>
+        <button class="btn btn--ghost btn--lg" type="button" data-open-order>اطلب أونلاين</button>
+      </div>
+    </div>
+    <div class="contact__side" data-stagger>
+      <a class="social-card glass" href="https://www.instagram.com/hamadarestaurants" target="_blank" rel="noopener" data-reveal="left">
+        <span class="social-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></span>
+        <span><strong>تابعنا على إنستغرام</strong><small dir="ltr">@hamadarestaurants</small></span>
+      </a>
+      <a class="social-card glass" href="https://www.talabat.com/jordan/restaurant/31336/hamada-gardens-street" target="_blank" rel="noopener" data-reveal="left">
+        <span class="social-card__icon social-card__icon--t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l-1.5 12a2 2 0 0 1-2 1.8h-9a2 2 0 0 1-2-1.8Z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg></span>
+        <span><strong>اطلب من طلبات</strong><small>توصيل لباب البيت</small></span>
+      </a>
+      <a class="social-card glass" href="#branches" data-reveal="left">
+        <span class="social-card__icon social-card__icon--g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
+        <span><strong>أقرب فرع إلك</strong><small>23 فرع في عمّان</small></span>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer__inner">
+    <img class="footer__logo" src="images/logo/hamada-logo-header.jpg" alt="حمادة" width="836" height="264" loading="lazy">
+    <p>من يافا إلى عمّان، حكاية أصالة امتدت عبر الأجيال.</p>
+    <nav class="footer__nav" aria-label="روابط سريعة"><a href="#about">قصتنا</a><a href="#menu">المنيو</a><a href="#branches">الفروع</a><a href="#contact">تواصل معنا</a></nav>
+    <small>© <span id="year">2026</span> مطاعم حمادة. جميع الحقوق محفوظة.</small>
+  </div>
+</footer>
+
+<!-- Floating call button (الكبسة الثانية: اتصل بنا) -->
+<a class="fab-call" href="tel:+962798800033" aria-label="اتصل بنا"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z"/></svg><span>اتصل بنا</span></a>
+
+<!-- Order sheet (مثل كبسة "اطلب" على قوقل مابز) -->
+<div class="sheet" id="orderSheet" hidden>
+  <div class="sheet__backdrop" data-close-order></div>
+  <div class="sheet__panel glass" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <span class="sheet__grab" aria-hidden="true"></span>
+    <h2 class="sheet__title" id="sheetTitle">اطلب من حمادة</h2>
+    <p class="sheet__sub">اختار الطريقة اللي بتناسبك</p>
+    <a class="order-opt" href="https://www.talabat.com/jordan/restaurant/31336/hamada-gardens-street" target="_blank" rel="noopener">
+      <span class="order-opt__logo">talabat</span>
+      <span class="order-opt__txt"><strong>اطلب من طلبات</strong><small>توصيل سريع لباب البيت</small></span>
+      <span class="order-opt__arrow" aria-hidden="true">←</span>
+    </a>
+    <a class="order-opt" href="tel:+962798800033">
+      <span class="order-opt__logo order-opt__logo--call">☎</span>
+      <span class="order-opt__txt"><strong>اتصل واطلب</strong><small dir="ltr">0798800033</small></span>
+      <span class="order-opt__arrow" aria-hidden="true">←</span>
+    </a>
+    <button class="btn btn--ghost sheet__close" type="button" data-close-order>إلغاء</button>
+  </div>
+</div>
+
+<script src="script.js" defer></script>
+</body>
+</html>
