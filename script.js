@@ -4,127 +4,25 @@
 (function () {
   'use strict';
 
-  var root = document.documentElement;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
   /* -------------------------------------------------------
-     1) INTRO — cinematic logo reveal (Web Animations API)
+     1) Wait for the logo intro (#hamada-intro) to finish,
+        so the hero reveal animations play after it, not under it
      ------------------------------------------------------- */
-  var intro = $('#intro');
-  var introDone = false;
-  var afterIntro = [];
-  function onIntroDone(fn) { introDone ? fn() : afterIntro.push(fn); }
-
-  function finishIntro(fast) {
-    if (introDone) return;
-    introDone = true;
-    try { sessionStorage.setItem('hamada-intro-seen', '1'); } catch (e) {}
-    var cleanup = function () {
-      root.classList.remove('intro-on');
-      if (intro && intro.parentNode) intro.parentNode.removeChild(intro);
-      afterIntro.forEach(function (fn) { fn(); });
-      afterIntro = [];
-    };
-    if (!intro || fast || !intro.animate) { cleanup(); return; }
-    var stage = $('#introStage');
-    stage.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.06)', opacity: 0 }], { duration: 650, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' });
-    var a = intro.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 650, delay: 120, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' });
-    a.onfinish = cleanup;
-  }
-
-  function playIntro() {
-    if (!root.classList.contains('intro-on') || !intro) { introDone = true; return; }
-    $('#introSkip').addEventListener('click', function () { finishIntro(false); });
-
-    var layer = function (n) { return $('.intro-layer[data-layer="' + n + '"]', intro); };
-    var all = $$('.intro-layer', intro);
-
-    if (reduceMotion || !Element.prototype.animate) {
-      all.forEach(function (el) { el.style.opacity = 1; });
-      setTimeout(function () { finishIntro(reduceMotion); }, 900);
-      return;
+  function onIntroDone(fn) {
+    var done = false;
+    var run = function () { if (!done) { done = true; fn(); } };
+    var intro = document.getElementById('hamada-intro');
+    if (!intro) { run(); return; }
+    if ('MutationObserver' in window) {
+      new MutationObserver(function () {
+        if (intro.classList.contains('hm-done') || !document.body.contains(intro)) run();
+      }).observe(intro, { attributes: true, attributeFilter: ['class'] });
     }
-
-    var EASE = 'cubic-bezier(.16,1,.3,1)';      // smooth expo-out
-    var EASE_SOFT = 'cubic-bezier(.22,1,.36,1)';
-    function anim(el, frames, delay, dur, ease) {
-      if (!el) return;
-      el.animate(frames, { delay: delay, duration: dur, easing: ease || EASE, fill: 'both' });
-    }
-
-    // 0.0 – 0.4s : background fade-in
-    intro.animate([{ backgroundColor: '#fffdf4' }, { backgroundColor: '#fffae7' }], { duration: 400, fill: 'both' });
-
-    // 0.3 – 1.5s : decorative elements, each with its own entrance
-    anim(layer('leaves'), [
-      { opacity: 0, transform: 'translateY(-150%) rotate(-40deg) scale(.85)' },
-      { opacity: 1, offset: .35 },
-      { opacity: 1, transform: 'translateY(0) rotate(0) scale(1)' }], 300, 1050);
-    anim(layer('sun'), [
-      { opacity: 0, transform: 'scale(.25) rotate(-110deg)' },
-      { opacity: 1, offset: .4 },
-      { opacity: 1, transform: 'scale(1) rotate(0)' }], 430, 1000);
-    anim(layer('citrus'), [
-      { opacity: 0, transform: 'translateY(150%) rotate(80deg)' },
-      { opacity: 1, offset: .35 },
-      { opacity: 1, transform: 'translateY(0) rotate(0)' }], 540, 1050);
-    var plant = layer('plant');
-    if (plant) plant.style.transformOrigin = '50% 100%';
-    anim(plant, [
-      { opacity: 0, transform: 'translateY(55%) scaleY(.35)' },
-      { opacity: 1, offset: .3 },
-      { opacity: 1, transform: 'translateY(0) scaleY(1)' }], 680, 950);
-
-    // 0.6 – 2.0s : Arabic "حمادة" written right → left by one continuous "pen"
-    var stage = $('#introStage');
-    var pen = $('#introPen');
-    var PEN_START = 650, PEN_END = 1950;           // ms
-    var X_RIGHT = 64.6, X_LEFT = 8.0;               // % of logo width (right edge → left edge of the word)
-    var penAt = function (xPct) { return PEN_START + (X_RIGHT - xPct) / (X_RIGHT - X_LEFT) * (PEN_END - PEN_START); };
-    ['ar-hma', 'ar-dal', 'ar-ha'].forEach(function (n) {
-      var el = layer(n); if (!el) return;
-      var x0 = parseFloat(el.style.left), x1 = x0 + parseFloat(el.style.width);
-      var start = penAt(x1), end = penAt(x0);
-      el.animate([
-        { opacity: 1, clipPath: 'inset(-5% -5% -5% 106%)', transform: 'translateX(1.5%) translateY(4%)', filter: 'blur(3px)' },
-        { opacity: 1, clipPath: 'inset(-5% -5% -5% 0%)', transform: 'translateX(0) translateY(0)', filter: 'blur(0px)' }
-      ], { delay: start, duration: Math.max(260, end - start) + 180, easing: 'cubic-bezier(.45,.05,.35,1)', fill: 'both' });
-    });
-    if (pen) {
-      var w = stage.getBoundingClientRect().width;
-      var travel = -(X_RIGHT - X_LEFT) / 100 * w;
-      pen.animate([
-        { opacity: 0, transform: 'translateX(0)' },
-        { opacity: 1, offset: .08 },
-        { opacity: .9, offset: .9 },
-        { opacity: 0, transform: 'translateX(' + travel + 'px)' }
-      ], { delay: PEN_START, duration: PEN_END - PEN_START + 120, easing: 'linear', fill: 'both' });
-    }
-    anim(layer('ar-reg'), [{ opacity: 0, transform: 'scale(.4)' }, { opacity: 1, transform: 'scale(1)' }], 2000, 500);
-
-    // 1.2 – 2.2s : English "hamada" letter by letter, left → right
-    for (var i = 1; i <= 6; i++) {
-      anim(layer('en-' + i), [
-        { opacity: 0, transform: 'translateY(38%) scale(.72)' },
-        { opacity: 1, transform: 'translateY(0) scale(1)' }], 1200 + (i - 1) * 85, 620, EASE_SOFT);
-    }
-    anim(layer('en-reg'), [{ opacity: 0, transform: 'scale(.4)' }, { opacity: 1, transform: 'scale(1)' }], 1900, 500);
-
-    // 2.2 – 2.9s : final assembly — settle + light sweep
-    stage.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.025)', offset: .45 }, { transform: 'scale(1)' }],
-      { delay: 2150, duration: 800, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'both' });
-    var sweep = $('#introSweep');
-    if (sweep) sweep.animate([
-      { opacity: 0, backgroundPosition: '120% 0' },
-      { opacity: 1, offset: .2 },
-      { opacity: 1, offset: .8 },
-      { opacity: 0, backgroundPosition: '-20% 0' }
-    ], { delay: 2250, duration: 750, easing: 'ease-in-out', fill: 'both' });
-
-    // 2.9 – 3.3s : hold, then reveal the website
-    setTimeout(function () { finishIntro(false); }, 3300);
+    setTimeout(run, 6000);               // safety net
   }
 
   /* -------------------------------------------------------
@@ -233,6 +131,11 @@
   function initMap() {
     var canvas = $('.map__canvas'); if (!canvas) return;
     var card = $('#mapCard'), title = $('#mapCardTitle'), dir = $('#mapCardDir');
+    var area = $('#mapCardArea'), hours = $('#mapCardHours'), hoursRow = $('#mapCardHoursRow');
+    var scroller = $('#mapScroll');
+    // on phones the map is wider than the screen: start centred
+    var centre = function () { if (scroller && scroller.scrollWidth > scroller.clientWidth) scroller.scrollLeft = (scroller.scrollWidth - scroller.clientWidth) / 2; };
+    centre(); window.addEventListener('load', centre);
     var pins = $$('.pin'), chips = $$('.branch-chip');
     var current = -1;
 
@@ -256,11 +159,19 @@
       current = i;
       pins.forEach(function (p, k) { p.classList.toggle('is-active', k === i); p.setAttribute('aria-pressed', String(k === i)); });
       chips.forEach(function (c, k) { c.classList.toggle('is-active', k === i); });
-      title.textContent = pin.dataset.name;
+      title.textContent = 'فرع ' + pin.dataset.name;
+      area.textContent = pin.dataset.name + '، عمّان';
+      hours.textContent = pin.dataset.hours || '';
+      hoursRow.hidden = !pin.dataset.hours;
       dir.href = pin.dataset.dir;
       dir.setAttribute('aria-label', 'الاتجاهات إلى فرع ' + pin.dataset.name);
       card.style.animation = 'none'; card.offsetHeight; card.style.animation = '';
       place(pin);
+      // keep the opened card in view when the map scrolls sideways (mobile)
+      if (scroller && scroller.scrollWidth > scroller.clientWidth) {
+        var target = parseFloat(card.style.left) + card.offsetWidth / 2 - scroller.clientWidth / 2;
+        scroller.scrollTo({ left: Math.max(0, target), behavior: reduceMotion ? 'auto' : 'smooth' });
+      }
     }
     function close() {
       card.hidden = true; current = -1;
@@ -316,7 +227,5 @@
   /* ---------------- boot ---------------- */
   var y = $('#year'); if (y) y.textContent = new Date().getFullYear();
   initHeader(); initMenu(); initMap(); initOrder(); initGallery();
-  onIntroDone(initReveal);       // reveal animations start after the intro, not under it
-  playIntro();
-  if (!root.classList.contains('intro-on')) { introDone = true; afterIntro.forEach(function (f) { f(); }); afterIntro = []; }
+  onIntroDone(initReveal);       // reveal animations start after the logo intro
 })();
