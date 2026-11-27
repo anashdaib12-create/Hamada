@@ -133,6 +133,13 @@ body::after { /* fine grain */
 .btn:active { transform: scale(.97); }
 
 /* =========================================================
+   LOGO INTRO SIZE — keeps the intro logo centred and moderate
+   on tablets & desktops (overrides the block's 1000px max
+   without editing the intro block itself). Phones unchanged.
+   ========================================================= */
+html body #hamada-intro svg.hm-logo { width: min(88vw, 600px, 150vh); }
+
+/* =========================================================
    HEADER
    ========================================================= */
 .site-header { position: fixed; top: 0; inset-inline: 0; z-index: 50; padding: 12px 0; transition: padding .4s var(--ease-out); }
