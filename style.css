@@ -508,3 +508,96 @@ html body #hamada-intro svg.hm-logo { width: min(88vw, 600px, 150vh); }
   .marquee__track { animation: none !important; }
   .bg-aura span { animation: none !important; }
 }
+
+/* =========================================================
+   LIGHT BRAND THEME — colours only (from the logo):
+   cream #FBF5E6 · logo red #B00010 · deep red #8A0B14
+   leaf green #76AE00 · wheat beige #E8C47A
+   ========================================================= */
+:root {
+  --red: #b00010;
+  --red-deep: #8a0b14;
+  --olive: #76ae00;
+  --olive-deep: #4e7d08;
+  --cream: #8a0b14;            /* used for headings → deep brand red */
+  --beige: #b00010;            /* used for accents  → logo red */
+  --wheat: #e8c47a;
+  --page: #fbf5e6;
+  --wine-950: #fbf5e6;
+
+  --text: #3b2724;
+  --text-dim: rgba(59, 39, 36, .78);
+  --text-faint: rgba(59, 39, 36, .55);
+
+  --glass-bg: linear-gradient(145deg, rgba(255, 255, 255, .88), rgba(255, 251, 241, .72));
+  --glass-border: rgba(176, 0, 16, .10);
+  --shadow: 0 22px 50px -28px rgba(120, 30, 20, .35);
+}
+body { background: var(--page); color: var(--text); }
+.bg-aura {
+  background:
+    radial-gradient(1100px 650px at 90% -10%, rgba(232, 196, 122, .35), transparent 60%),
+    radial-gradient(900px 600px at -10% 40%, rgba(118, 174, 0, .10), transparent 60%),
+    radial-gradient(1000px 800px at 60% 110%, rgba(176, 0, 16, .08), transparent 60%),
+    var(--page);
+}
+.bg-aura span:nth-child(1) { background: #f4dcae; opacity: .45; }
+.bg-aura span:nth-child(2) { background: #dcebc0; opacity: .45; }
+.bg-aura span:nth-child(3) { background: #f6d6cf; opacity: .35; }
+body::after { opacity: .03; }
+.glass { box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, .9); }
+
+/* accents */
+.u-line { color: var(--olive); }
+.u-line::after { background: linear-gradient(90deg, var(--red-deep), var(--red)); }
+.eyebrow__dot { box-shadow: 0 0 0 4px rgba(118, 174, 0, .18); }
+.btn--primary { background: linear-gradient(135deg, #c8101f, var(--red-deep)); color: #fff; box-shadow: 0 12px 26px -12px rgba(176, 0, 16, .7), inset 0 1px 0 rgba(255, 255, 255, .25); }
+.btn--ghost { background: rgba(255, 255, 255, .6); border-color: rgba(176, 0, 16, .35); color: var(--red-deep); }
+.btn--ghost:hover { background: #fff; }
+
+/* header */
+.site-header:not(.is-scrolled) .nav-wrap { background: rgba(255, 255, 255, .55); }
+.brand, .footer__logo { background: #fff; box-shadow: 0 6px 18px -10px rgba(120, 30, 20, .35); }
+.nav a { color: var(--text-dim); }
+.nav a:hover, .nav a.is-active { color: var(--red); background: rgba(176, 0, 16, .06); }
+.burger { background: rgba(255, 255, 255, .7); }
+
+/* hero */
+.hero__stats li { border-inline-start-color: rgba(118, 174, 0, .7); }
+.hero__badge { background: linear-gradient(145deg, #c0101f, var(--red-deep)); border-color: transparent; }
+.hero__badge strong, .hero__badge span { color: #fff; }
+.scroll-cue { border-color: rgba(176, 0, 16, .3); }
+.hv { background: #fff; }
+
+/* about / offer */
+.timeline__year { color: #fff; background: var(--red); box-shadow: 0 0 0 6px rgba(176, 0, 16, .12); }
+.timeline::before { background: linear-gradient(var(--olive), var(--red)); }
+.offer-card:hover, .dish:hover, .social-card:hover { border-color: rgba(176, 0, 16, .25); }
+.offer-card__icon { background: linear-gradient(135deg, rgba(176, 0, 16, .10), rgba(118, 174, 0, .14)); }
+.offer, .gallery { background: rgba(255, 255, 255, .35); }
+
+/* menu */
+.menu-tabs { background: rgba(255, 255, 255, .8); }
+.menu-tab__count { background: rgba(176, 0, 16, .08); }
+.menu-tab[aria-selected="true"] { color: #fff; background: linear-gradient(135deg, #c8101f, var(--red-deep)); }
+.dish__foot { border-top-color: rgba(176, 0, 16, .14); }
+.dish__order { color: var(--olive-deep); background: rgba(118, 174, 0, .12); border-color: rgba(118, 174, 0, .45); }
+.dish__order:hover { background: rgba(118, 174, 0, .24); }
+
+/* branches */
+.pin__core { background: #fff; }
+.branch-chip { background: #fff; border-color: rgba(176, 0, 16, .14); }
+.branch-chip:hover { color: var(--red); border-color: rgba(176, 0, 16, .4); }
+.branch-chip.is-active { color: #fff; }
+
+/* contact / footer */
+.contact__main::before { background: radial-gradient(closest-side, rgba(176, 0, 16, .10), transparent); }
+.site-footer { border-top-color: rgba(176, 0, 16, .12); background: rgba(255, 255, 255, .4); }
+
+/* order sheet + mobile menu */
+.sheet__backdrop { background: rgba(60, 20, 15, .35); }
+.sheet__panel { background: #fffdf8; }
+.sheet__grab { background: rgba(176, 0, 16, .2); }
+.order-opt { background: #fbf5e6; }
+.order-opt:hover { background: #f6ecd6; }
+@media (max-width: 920px) { .nav { background: rgba(255, 253, 248, .97); } }
