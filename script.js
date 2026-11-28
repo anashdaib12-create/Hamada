@@ -113,6 +113,33 @@
       if (focus) tab.focus();
       tab.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
     };
+    // previous / next buttons under each category
+    $$('[data-goto]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        select($('#tab-' + b.dataset.goto));
+        var bar = $('#menuTabs');
+        var y = bar.parentNode.getBoundingClientRect().top + window.scrollY - 90;
+        window.scrollTo({ top: y, behavior: reduceMotion ? 'auto' : 'smooth' });
+      });
+    });
+    // swipe between categories on phones (RTL: finger to the right = next)
+    var panels = $('.menu-panels'), sx = 0, sy = 0;
+    if (panels) {
+      panels.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+      panels.addEventListener('touchend', function (e) {
+        var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+        var cur = tabs.findIndex(function (t) { return t.getAttribute('aria-selected') === 'true'; });
+        var nxt = dx > 0 ? cur + 1 : cur - 1;
+        if (nxt >= 0 && nxt < tabs.length) select(tabs[nxt]);
+      }, { passive: true });
+    }
+    // fade hint while more categories are hidden in the bar
+    var bar = $('#menuTabs');
+    if (bar) {
+      var hint = function () { bar.classList.toggle('has-more', bar.scrollWidth - bar.clientWidth - Math.abs(bar.scrollLeft) > 6); };
+      bar.addEventListener('scroll', hint, { passive: true }); window.addEventListener('resize', hint); hint();
+    }
     tabs.forEach(function (t, i) {
       t.tabIndex = i === 0 ? 0 : -1;
       t.addEventListener('click', function () { select(t); });
@@ -224,8 +251,23 @@
     m.addEventListener('touchend', function () { setTimeout(function () { m.classList.remove('is-paused'); }, 1800); }, { passive: true });
   }
 
+  /* -------------------------------------------------------
+     8) HERO — slow parallax on the Amman background
+     ------------------------------------------------------- */
+  function initHeroBg() {
+    var bg = $('#heroBg'), hero = $('#hero'); if (!bg || reduceMotion) return;
+    var ticking = false;
+    var run = function () {
+      ticking = false;
+      var y = window.scrollY; if (y > hero.offsetHeight) return;
+      bg.style.transform = 'translate3d(0,' + (y * 0.25).toFixed(1) + 'px,0) scale(1.04)';
+    };
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(run); } }, { passive: true });
+    run();
+  }
+
   /* ---------------- boot ---------------- */
   var y = $('#year'); if (y) y.textContent = new Date().getFullYear();
-  initHeader(); initMenu(); initMap(); initOrder(); initGallery();
+  initHeader(); initMenu(); initMap(); initOrder(); initGallery(); initHeroBg();
   onIntroDone(initReveal);       // reveal animations start after the logo intro
 })();

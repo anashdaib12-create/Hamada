@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مطعم حمادة | Hamada Restaurant — من يافا إلى عمّان منذ 1915</title>
 <meta name="description" content="مطاعم حمادة: حمص، فول وفلافل بوصفات عائلية أصيلة منذ 1915. تصفّح المنيو، اعثر على أقرب فرع في عمّان، واطلب عبر طلبات.">
-<meta name="theme-color" content="#fbf5e6">
+<meta name="theme-color" content="#1a0b0b">
 <meta property="og:title" content="مطعم حمادة | Hamada Restaurant">
 <meta property="og:description" content="من يافا إلى عمّان، حكاية أصالة امتدت عبر الأجيال.">
 <meta property="og:image" content="images/logo/hamada-logo-og.jpg">
@@ -213,6 +213,7 @@ else window.addEventListener('load', play);
 <main>
 <!-- ============ HERO ============ -->
 <section class="hero" id="hero">
+  <div class="hero__bg" aria-hidden="true"><div class="hero__bg-img" id="heroBg"></div></div>
   <div class="container hero__grid">
     <div class="hero__copy">
       <p class="eyebrow" data-reveal="up"><span class="eyebrow__dot"></span> منذ 1915 · يافا ← عمّان</p>
@@ -292,7 +293,7 @@ else window.addEventListener('load', play);
       <h2 class="section-title" data-reveal="up">اختار <span class="u-line">طبقك</span></h2>
       <p class="section-sub" data-reveal="up">الأسعار بالدينار الأردني (د.أ).</p>
     </div>
-    <div data-reveal="up"><div class="menu-tabs" role="tablist" aria-label="أصناف المنيو"><button class="menu-tab" role="tab" id="tab-mains" aria-controls="panel-mains" aria-selected="true" data-cat="mains">الأطباق الشامية<span class="menu-tab__count">8</span></button><button class="menu-tab" role="tab" id="tab-falafel" aria-controls="panel-falafel" aria-selected="false" data-cat="falafel">الفلافل والساندويشات<span class="menu-tab__count">4</span></button><button class="menu-tab" role="tab" id="tab-meals" aria-controls="panel-meals" aria-selected="false" data-cat="meals">الوجبات والسفرات<span class="menu-tab__count">7</span></button><button class="menu-tab" role="tab" id="tab-extras" aria-controls="panel-extras" aria-selected="false" data-cat="extras">الإضافات<span class="menu-tab__count">2</span></button><button class="menu-tab" role="tab" id="tab-drinks" aria-controls="panel-drinks" aria-selected="false" data-cat="drinks">المشروبات<span class="menu-tab__count">4</span></button></div><div class="menu-panels"><section class="menu-panel is-active" role="tabpanel" id="panel-mains" aria-labelledby="tab-mains">
+    <div data-reveal="up"><div class="menu-tabs" id="menuTabs" role="tablist" aria-label="أصناف المنيو"><button class="menu-tab" role="tab" id="tab-mains" aria-controls="panel-mains" aria-selected="true" data-cat="mains">الأطباق الشامية<span class="menu-tab__count">8</span></button><button class="menu-tab" role="tab" id="tab-falafel" aria-controls="panel-falafel" aria-selected="false" data-cat="falafel">الفلافل والساندويشات<span class="menu-tab__count">4</span></button><button class="menu-tab" role="tab" id="tab-meals" aria-controls="panel-meals" aria-selected="false" data-cat="meals">الوجبات والسفرات<span class="menu-tab__count">7</span></button><button class="menu-tab" role="tab" id="tab-extras" aria-controls="panel-extras" aria-selected="false" data-cat="extras">الإضافات<span class="menu-tab__count">2</span></button><button class="menu-tab" role="tab" id="tab-drinks" aria-controls="panel-drinks" aria-selected="false" data-cat="drinks">المشروبات<span class="menu-tab__count">4</span></button></div><div class="menu-panels"><section class="menu-panel is-active" role="tabpanel" id="panel-mains" aria-labelledby="tab-mains">
   <header class="menu-panel__head"><h3 class="menu-panel__title">الأطباق الشامية</h3><p>حمص، فول، متبّل وفتة… أطباق الفطور الأصيلة</p></header>
   <div class="dish-grid" data-stagger><article class="dish glass" data-reveal="scale">
   <div class="dish__media"><img src="images/menu/hummus.jpg" alt="حمص من مطعم حمادة" loading="lazy" decoding="async" width="360" height="360"></div>
@@ -359,6 +360,7 @@ else window.addEventListener('load', play);
     <a class="dish__order" href="https://www.talabat.com/jordan/restaurant/31336/hamada-gardens-street" target="_blank" rel="noopener" aria-label="اطلب سلطة طحينة من طلبات">اطلب</a></div>
   </div>
 </article></div>
+  <nav class="menu-pager" aria-label="التنقل بين أصناف المنيو"><button class="menu-pager__btn menu-pager__btn--next" type="button" data-goto="falafel"><span class="menu-pager__label"><small>التالي</small>الفلافل والساندويشات</span><span class="menu-pager__arrow" aria-hidden="true">←</span></button></nav>
 </section><section class="menu-panel" role="tabpanel" id="panel-falafel" aria-labelledby="tab-falafel">
   <header class="menu-panel__head"><h3 class="menu-panel__title">الفلافل والساندويشات</h3><p>مقرمشة من برّا وطرية من جوّا</p></header>
   <div class="dish-grid" data-stagger><article class="dish glass" data-reveal="scale">
@@ -394,6 +396,7 @@ else window.addEventListener('load', play);
     <a class="dish__order" href="https://www.talabat.com/jordan/restaurant/31336/hamada-gardens-street" target="_blank" rel="noopener" aria-label="اطلب عجينة فلافل من طلبات">اطلب</a></div>
   </div>
 </article></div>
+  <nav class="menu-pager" aria-label="التنقل بين أصناف المنيو"><button class="menu-pager__btn menu-pager__btn--prev" type="button" data-goto="mains"><span aria-hidden="true">→</span> السابق</button><button class="menu-pager__btn menu-pager__btn--next" type="button" data-goto="meals"><span class="menu-pager__label"><small>التالي</small>الوجبات والسفرات</span><span class="menu-pager__arrow" aria-hidden="true">←</span></button></nav>
 </section><section class="menu-panel" role="tabpanel" id="panel-meals" aria-labelledby="tab-meals">
   <header class="menu-panel__head"><h3 class="menu-panel__title">الوجبات والسفرات</h3><p>لشخص واحد… أو للعيلة كلها</p></header>
   <div class="dish-grid" data-stagger><article class="dish glass" data-reveal="scale">
@@ -453,6 +456,7 @@ else window.addEventListener('load', play);
     <a class="dish__order" href="https://www.talabat.com/jordan/restaurant/31336/hamada-gardens-street" target="_blank" rel="noopener" aria-label="اطلب سفرة حمادة من طلبات">اطلب</a></div>
   </div>
 </article></div>
+  <nav class="menu-pager" aria-label="التنقل بين أصناف المنيو"><button class="menu-pager__btn menu-pager__btn--prev" type="button" data-goto="falafel"><span aria-hidden="true">→</span> السابق</button><button class="menu-pager__btn menu-pager__btn--next" type="button" data-goto="extras"><span class="menu-pager__label"><small>التالي</small>الإضافات</span><span class="menu-pager__arrow" aria-hidden="true">←</span></button></nav>
 </section><section class="menu-panel" role="tabpanel" id="panel-extras" aria-labelledby="tab-extras">
   <header class="menu-panel__head"><h3 class="menu-panel__title">الإضافات</h3><p>كمّل سفرتك</p></header>
   <div class="dish-grid" data-stagger><article class="dish glass" data-reveal="scale">
@@ -472,6 +476,7 @@ else window.addEventListener('load', play);
     <a class="dish__order" href="https://www.talabat.com/jordan/restaurant/31336/hamada-gardens-street" target="_blank" rel="noopener" aria-label="اطلب مخلل من طلبات">اطلب</a></div>
   </div>
 </article></div>
+  <nav class="menu-pager" aria-label="التنقل بين أصناف المنيو"><button class="menu-pager__btn menu-pager__btn--prev" type="button" data-goto="meals"><span aria-hidden="true">→</span> السابق</button><button class="menu-pager__btn menu-pager__btn--next" type="button" data-goto="drinks"><span class="menu-pager__label"><small>التالي</small>المشروبات</span><span class="menu-pager__arrow" aria-hidden="true">←</span></button></nav>
 </section><section class="menu-panel" role="tabpanel" id="panel-drinks" aria-labelledby="tab-drinks">
   <header class="menu-panel__head"><h3 class="menu-panel__title">المشروبات</h3><p>باردة ومنعشة</p></header>
   <div class="dish-grid" data-stagger><article class="dish glass" data-reveal="scale">
@@ -507,6 +512,7 @@ else window.addEventListener('load', play);
     <a class="dish__order" href="https://www.talabat.com/jordan/restaurant/31336/hamada-gardens-street" target="_blank" rel="noopener" aria-label="اطلب مياه معدنية من طلبات">اطلب</a></div>
   </div>
 </article></div>
+  <nav class="menu-pager" aria-label="التنقل بين أصناف المنيو"><button class="menu-pager__btn menu-pager__btn--prev" type="button" data-goto="extras"><span aria-hidden="true">→</span> السابق</button><button class="menu-pager__btn menu-pager__btn--next" type="button" data-open-order><span class="menu-pager__label"><small>خلصت اختيارك؟</small>اطلب الآن</span><span class="menu-pager__arrow" aria-hidden="true">←</span></button></nav>
 </section></div></div>
   </div>
 </section>
